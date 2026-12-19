@@ -1913,7 +1913,8 @@ prefixの引数として `it' を受け取ることができる"
      (set-key! keymap "d" #'dirvish-side)
      (set-key! keymap "D" #'dirvish)
      (set-key! keymap "m" #'magit-status)
-     (set-key! keymap "j" #'jj-log)
+     (set-key! keymap "j j" #'junk-new)
+     (set-key! keymap "j f" #'junk-find)
      (set-key! keymap "i" #'ibuffer)
      (set-key! keymap "g" #'consult-ripgrep)
      (set-key! keymap "u <up>" #'beginning-of-buffer)
@@ -3352,6 +3353,9 @@ Refer to `org-agenda-prefix-format' for more information."
 
 (with-low-priority-startup (load-package typespec-ts-mode))
 
+(with-eval-after-load 'json-ts-mode
+  (key-layout-mapper-keymap-set json-ts-mode-map "C-c ;" #'json-schema-edit-dispatch))
+
 (with-low-priority-startup
   (add-to-list 'major-mode-remap-alist
                '(js-json-mode . json-ts-mode)))
@@ -3755,8 +3759,7 @@ When it is nil or not passed, run `select-window' with returned window by `comma
 (with-low-priority-startup
   (load-package json-schema-edit-mode)
 
-  (add-hook 'json-ts-mode-hook #'json-schema-edit-mode-maybe)
-  (key-layout-mapper-keymap-set json-ts-mode-map "C-c ;" #'json-schema-edit-dispatch))
+  (add-hook 'json-ts-mode-hook #'json-schema-edit-mode-maybe))
 
 (eval-when-compile
   (elpaca
@@ -4410,6 +4413,13 @@ When it is nil or not passed, run `select-window' with returned window by `comma
 (with-eval-after-load 'edit-indirect)
 
 (with-low-priority-startup (load-package edit-indirect))
+
+(eval-when-compile
+  (elpaca (junk.el :type git :host github :repo "derui/junk.el")))
+
+(with-eval-after-load 'junk.el)
+
+(with-low-priority-startup (load-package junk.el))
 
 (eval-when-compile
   (elpaca (projab :type git :host github :repo "derui/projab")))

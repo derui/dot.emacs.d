@@ -197,21 +197,6 @@ detect performance degration in startup.")
 
 (setq inhibit-startup-screen t)
 
-(defun my/make-untitled-buffer ()
-  "Create `untitled' buffer that are not combined file."
-  (let ((buffer (get-buffer-create "<untitled>")))
-    (with-current-buffer buffer
-      (fundamental-mode))
-    buffer))
-
-(defun my/new-untitled-buffer-create ()
-  "Command version `my/make-untitled-buffer'"
-  (interactive)
-  (let ((buffer (generate-new-buffer "<untitled>")))
-    (with-current-buffer buffer
-      (fundamental-mode))
-    (switch-to-buffer buffer)))
-
 (setopt use-short-answers t)
 
 (setq backup-inhibited t)

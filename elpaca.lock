@@ -570,6 +570,11 @@
                                  :protocol https :inherit t :depth
                                  treeless :ref
                                  "f323eab3ec4d72c0d6bda47d72a69ad29b0e0504"))
+ (junk.el :source "elpaca-menu-lock-file" :recipe
+          (:source nil :package "junk.el" :id junk.el :type git :host
+                   github :repo "derui/junk.el" :protocol https
+                   :inherit t :depth treeless :ref
+                   "bec84cb96d25c964206b536e57f48a9395606bc719cd5138f93654bdd064dbdd"))
  (key-layout-mapper :source "elpaca-menu-lock-file" :recipe
                     (:source nil :package "key-layout-mapper" :id
                              key-layout-mapper :type git :host github

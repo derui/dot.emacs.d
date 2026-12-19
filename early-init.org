@@ -279,24 +279,6 @@ Delete character with backspace or delete key.
 #+begin_src emacs-lisp
   (setq inhibit-startup-screen t)
 #+end_src
-**** show untitled buffer instead of scratch
-
-#+begin_src emacs-lisp
-  (defun my/make-untitled-buffer ()
-    "Create `untitled' buffer that are not combined file."
-    (let ((buffer (get-buffer-create "<untitled>")))
-      (with-current-buffer buffer
-        (fundamental-mode))
-      buffer))
-
-  (defun my/new-untitled-buffer-create ()
-    "Command version `my/make-untitled-buffer'"
-    (interactive)
-    (let ((buffer (generate-new-buffer "<untitled>")))
-      (with-current-buffer buffer
-        (fundamental-mode))
-      (switch-to-buffer buffer)))
-#+end_src
 **** use y-or-n
 #+begin_src emacs-lisp
   (setopt use-short-answers t)
