@@ -1746,8 +1746,7 @@ This function uses nerd-icon package to get status icon."
   (load-package multistate)
 
   (add-hook 'prog-mode-hook #'multistate-mode)
-  (add-hook 'text-mode-hook #'multistate-mode)
-  (add-hook 'fundamental-mode-hook #'multistate-mode))
+  (add-hook 'text-mode-hook #'multistate-mode))
 
 (eval-when-compile
   (elpaca (motion :type git :host github :repo "derui/motion")))
@@ -3027,25 +3026,22 @@ Refer to `org-agenda-prefix-format' for more information."
 (defun my/rust-mode-hook ()
   (setq-local project-find-functions
               (list #'my/find-rust-project-root))
+  (setq-local my/eglot-configuration
+              '(:procMacro
+                (:attributes (:enable t) :enable t)
+                :cargo (:buildScripts (:enable t))
+                ;; Disable autoimport to avoid completion with import invalid completion
+                :completion (:autoimport (:enable f))
+                :diagnostics (:disabled ["unresolved-proc-macro" "unresolved-macro-call"])
+                :cargo (:targetDir t)))
   (setq-local
    eglot-workspace-configuration
    ;; Setting the workspace configuration for every
    ;; rust-mode buffer, you can also set it with dir-local
    ;; variables, should you want different configuration
    ;; per project/directory.
-   '(:rust-analyzer
-     (:procMacro
-      (:attributes (:enable t) :enable t)
-      :cargo (:buildScripts (:enable t))
-      ;; Disable autoimport to avoid completion with import invalid completion
-      :completion (:autoimport (:enable f))
-      :diagnostics (:disabled ["unresolved-proc-macro" "unresolved-macro-call"]))
-     :lspmux (:procMacro
-              (:attributes (:enable t) :enable t)
-              :cargo (:buildScripts (:enable t))
-              ;; Disable autoimport to avoid completion with import invalid completion
-              :completion (:autoimport (:enable f))
-              :diagnostics (:disabled ["unresolved-proc-macro" "unresolved-macro-call"]))))
+   '(:rust-analyzer my/eglot-configuration
+                    :lspmux my/eglot-configuration))
 
   ;; compilation configuration
   (setq-local compile-command "cargo build")
