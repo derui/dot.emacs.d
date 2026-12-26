@@ -838,21 +838,33 @@ buffer数は `my/eldoc-persistance-buffer-count' で設定できる"
   (advice-add 'kill-line :around 'my:kill-line-and-fixup))
 
 (with-low-priority-startup
+  (load-package s)
+
   (defun my:upcase-char ()
     "upcase current point character"
     (interactive)
     (save-excursion
       (let* ((current-point (point))
-             (upcased (s-upcase (buffer-substring-no-properties current-point (1+ current-point)))))
-        (replace-region-contents current-point (1+ current-point) (lambda () upcased)))))
+             (upcased
+              (s-upcase
+               (buffer-substring-no-properties current-point
+                                               (1+ current-point)))))
+        (replace-region-contents current-point
+                                 (1+ current-point)
+                                 (lambda () upcased)))))
 
   (defun my:downcase-char ()
     "downcase current point character"
     (interactive)
     (save-excursion
       (let* ((current-point (point))
-             (downcased (s-downcase (buffer-substring-no-properties current-point (1+ current-point)))))
-        (replace-region-contents current-point (1+ current-point) (lambda () downcased))))))
+             (downcased
+              (s-downcase
+               (buffer-substring-no-properties current-point
+                                               (1+ current-point)))))
+        (replace-region-contents current-point
+                                 (1+ current-point)
+                                 (lambda () downcased))))))
 
 (with-low-priority-startup
   (with-current-buffer "*scratch*"
